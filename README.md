@@ -12,6 +12,7 @@ When you run the program, it:
    - View habits
    - Add a new habit
    - Exit the program
+   - Mark Habits as "Done"
 4. Saves the updated habit list back to `habits.txt` before quitting.
 
 Because habits are saved in a file, your data stays available between runs.
@@ -43,4 +44,5 @@ This project helped me practice:
 In the project folder, run:
 
 ```bash
+
 python random-habits.py
