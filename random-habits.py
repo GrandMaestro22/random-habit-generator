@@ -1,18 +1,22 @@
 import os
 
 def main():
-    habits = []
+   habits = []
+habit_status = {}
 
-    habit_status = {}
-    for habit in habits:
-        habit_status[habit] = False
+if os.path.exists("habits.txt"):
+    with open("habits.txt", "r") as f:
+        for line in f:
+            line = line.strip()
+            if "|" in line:
+                habit, status = line.split("|")
+                habit.append(habit)
+                habit_status[habit] = (status == "1")
+            else:
+                # old format support
+                habit.append(line)
+                habit_status[line] = False
 
-    if os.path.exists("habits.txt"):
-        with open("habits.txt", "r") as f:
-            for line in f:
-                habit = line.strip()
-                if habit:
-                    habits.append(habit)
 
     print("Welcome to your habits generator")
     print("1. View Habits")
@@ -39,10 +43,11 @@ def main():
                     habits.append(new_habit)
 
             case "3":
-                print("Saving habits and quitting...")
                 with open("habits.txt", "w") as f:
                     for habit in habits:
-                        f.write("habit + \n")
+                        status = "1" if habit_status[habit] else "0"
+                        f.write(f"{habit}|{status}\n")
+
                 break
 
             case "4":
